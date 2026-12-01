@@ -134,6 +134,13 @@ If P2Flux ever moves to new contracts, a checkout release that accepts them come
 in advance in its release notes, before the API switches. A page that is not updated by then refuses
 payments rather than accept unknown contracts - watch the repository's releases to be told.
 
+Payment links created with a `return_url` need checkout 1.3.0 or newer, and links that carry your
+invoice number (`merchant_ref`) need 1.4.0 or newer; an older copy refuses them as invalid. Refunds
+from a Safe (a support wallet within a daily limit set with Safe's AllowanceModule), the accounting
+statement (`#/statement`) and the fee statement (`#/fees`) are in 1.4.0 or newer.
+Payments on contracts v2 (`contract_version: 2`, the lower fees; WooCommerce plugin 1.4.0 and newer ask for it)
+need 1.5.0 or newer: an older copy refuses them with "These payment details do not match this checkout".
+
 ## Support
 
 Self-hosting is supported as a paid service: installation help, header and server reviews, and
@@ -142,5 +149,5 @@ are answered as for every P2Flux user.
 
 ## Licence
 
-You may serve this page, unmodified, to take payments through P2Flux. Fonts: IBM Plex Mono, SIL Open
-Font License 1.1 (`fonts/IBMPlexMono-LICENSE-OFL.txt`).
+You may serve this page, unmodified, to take payments through P2Flux. Fonts: Geist and Geist Mono, SIL Open
+Font License 1.1 (`fonts/Geist-LICENSE-OFL.txt`).
