@@ -116,7 +116,9 @@ window.__P2FLUX_CHECKOUT__ = {
 - If the buyer has only the other network's wallet (TronLink for a Base-only order, or a Base wallet for a
   Tron-only one), the page may offer a coin change through Relay where P2Flux has it on, with every cost
   shown first.
-- Refunds of a Tron payment go back in USDT on Tron, sent from your listed Tron wallet with TronLink.
+- Refunds of a Tron payment go back in USDT on Tron, sent from your listed Tron wallet with TronLink. Before
+  TronLink is asked, the page reads the original payment on TRON itself (through TronLink's node): it must have
+  succeeded, in the pinned USDT, from the refund's receiver to your wallet, for at least the refund amount.
 - `#/statement` and `#/fees` accept a Tron wallet too.
 
 ## Point your integration at it
@@ -156,7 +158,8 @@ this page only creates and opens links that pay your wallets.
 - Contracts, network and amounts: always checked, with or without a wallet list - the contracts against
   the published P2Flux contracts compiled into the page, the amount shown against the amount signed.
 - USDT on Tron (`tron: true`, which needs a list): the same rules for Tron payments, subscriptions,
-  cancellations, refunds and links - only your listed Tron wallets; the Tron USDT and subscription
+  cancellations, refunds, links and link overviews - only your listed Tron wallets; a refund's receiver and
+  ceiling are checked against the original payment on chain, as on Base; the Tron USDT and subscription
   contracts are compiled into the page, and the buyer's TronLink must be on the matching Tron network.
 - Without a wallet list, any recipient a payment names is accepted (as on pay.p2flux.com).
 
