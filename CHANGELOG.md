@@ -16,7 +16,23 @@ Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://githu
   `Content-Security-Policy` needs no change.
 - A Tron wallet may now be listed in `recipients` (1.5.0 refused the configuration). Without `tron: true` the page
   takes no Tron payment.
-- Other checkout changes made since 1.5.0 (core) are listed here when 1.6.0 is released.
+- Tron subscriptions: the page shows the estimated network fee of one renewal next to the most the buyer signs, and the
+  add-TRX screen shows the P2Flux fee and the rented network energy apart.
+- Tron subscriptions, one setup = one subscription: a setup link that was already used says so ("This link was used
+  for a subscription" - do not pay again) instead of failing; a signup in progress from another wallet says when the
+  link is free again; a first payment already seen says "Do not pay again"; a wallet that signed but did not pay in
+  time is told to use another wallet or ask the seller for a new link. When nothing was sent (TronLink refused, the
+  first payment failed), the page releases the link at once for another try.
+- Refunds, one open refund per payment (Base and Tron): the refund page reserves the refund right before the wallet
+  is asked, so a second tab or another admin cannot send the same refund. If another page is sending it, or the link
+  was replaced, nothing is sent and the page says why. A refusal in the wallet releases the reservation. On Tron the
+  page reports the signed transaction before it broadcasts it; a reload of the same tab keeps its reservation. With an
+  API that does not offer this yet, the page refunds as in 1.5.0.
+- Base subscriptions: a signup that another wallet already used shows "This payment window was already used with
+  another wallet. Go back to the store and start again." with the way back to the store (no "Try again"), not a
+  generic error.
+- Fees page: a fee is read as a decimal whatever its number of decimals (no live total was wrong), and the fee table
+  scrolls inside its own box on a phone.
 
 **Upgrade from 1.5.0:** install as usual and keep your `config.js`. Without `tron: true` the page offers no Tron
 (USDC on Base only, as before). To take USDT on Tron, add your Tron wallet to `recipients` and `tron: true`, reload the page and
