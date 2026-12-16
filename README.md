@@ -7,7 +7,8 @@ code, no database.
 ## What stays the same, what changes
 
 - **Payments are unchanged.** Buyers pay from their own wallet straight to yours through the P2Flux
-  contracts on Base. P2Flux never holds the money, wherever the page is served from.
+  contracts on Base - and, if you turn it on, in USDT on Tron (see "USDT on Tron"). P2Flux never holds
+  the money, wherever the page is served from.
 - **The page runs on your server.** You decide when it is updated, it is served under your domain and
   your security headers, and you can check every file against the published checksums.
 - **The page refuses payments to anyone but you** - when you list your wallets in `config.js`. Then it
@@ -15,7 +16,8 @@ code, no database.
   any cancellation of a subscription to another wallet, and any contract other than the published P2Flux contracts, before the buyer is asked to sign. The
   amount the buyer reads is checked against the amount the wallet signs. These checks hold even if the
   P2Flux API were compromised; see below for what they do not cover.
-- **Still provided by P2Flux:** the API that creates and confirms payments (`api.p2flux.com`) and,
+- **Still provided by P2Flux:** the API that creates and confirms payments (`api.p2flux.com`, and
+  `api.p2flux.com/tron` for USDT on Tron) and,
   for buyers who pay the network fee in USDC, the transaction that carries their payment.
 - **Sanctions screening** happens at the P2Flux API, wherever the page runs: a wallet on the U.S. OFAC
   list (payer or receiving wallet) is refused before anything is submitted. Since 1.2.0 the page also
@@ -52,8 +54,8 @@ code, no database.
 the page loads its files relative to itself.
 
 If the page shows "This checkout is not configured", `config.js` is missing, unreadable or invalid
-(unknown network, a malformed wallet address, an empty `recipients` list, an invalid `brand`, or an unknown
-setting).
+(unknown network, a malformed wallet address, an empty `recipients` list, an invalid `brand`, `tron` set to
+anything but `true` or without a Tron wallet in `recipients`, or an unknown setting).
 
 ## Branding
 
@@ -79,6 +81,43 @@ window.__P2FLUX_CHECKOUT__ = {
 The address of the page stays in the card header, and "Powered by P2Flux" appears under the card. An
 invalid `brand` shows "This checkout is not configured", so a mistake is seen when you install, not by a
 buyer.
+
+## USDT on Tron
+
+Since 1.6.0 the page can also take USDT on Tron (TRC-20). It is off until you turn it on; without it the
+page takes USDC on Base only, as 1.5.0 did, whatever else your `config.js` says.
+
+```js
+window.__P2FLUX_CHECKOUT__ = {
+  network: 'base',                                  // Tron mainnet; 'base-sepolia' gives Tron Nile (test)
+  recipients: ['0xYourBaseWallet…', 'TYourTronWallet…'],
+  tron: true,
+}
+```
+
+- `tron: true` needs a wallet list with at least one Tron wallet (`T…`, written exactly - Tron addresses are
+  case-sensitive). The page then pays, refunds from and creates links for **listed Tron wallets only**,
+  like on Base. Without `tron: true` the page takes no Tron payment, even with a Tron wallet in the list
+  (1.6.0 accepts one there; 1.5.0 refused the whole configuration).
+- The Tron API is P2Flux's, at the same address as the Base API plus `/tron`; it cannot be set in
+  `config.js`. Your `Content-Security-Policy` needs no change.
+- Which network a buyer pays on: your order or link decides (a Tron order, a Tron link, or a Base order
+  or link that also names your Tron wallet). A buyer with only TronLink pays a Base-and-Tron order in USDT
+  on Tron; everyone else stays on USDC on Base. There is no network-choice screen.
+- Buyers pay one-time payments with TronLink (browser extension, or the TronLink app on a phone - the page
+  opens itself in the app) or by sending the exact amount from any wallet or exchange. Subscriptions need
+  TronLink. The page checks TronLink is on the right Tron network (mainnet or Nile) before anything is
+  signed.
+- **Costs the buyer sees:** with TronLink, the P2Flux fee (1%) and the Tron network fee are paid in TRX;
+  the page shows the total in TRX before signing, including energy rented from iTRX (paid to an address
+  compiled into the page) when that is cheaper than burning TRX. A buyer short of TRX is told how much to
+  add; only where GasFree is offered does the page say "no TRX needed". For a subscription the page shows
+  the estimated network fee per renewal next to the maximum the buyer signs.
+- If the buyer has only the other network's wallet (TronLink for a Base-only order, or a Base wallet for a
+  Tron-only one), the page may offer a coin change through Relay where P2Flux has it on, with every cost
+  shown first.
+- Refunds of a Tron payment go back in USDT on Tron, sent from your listed Tron wallet with TronLink.
+- `#/statement` and `#/fees` accept a Tron wallet too.
 
 ## Point your integration at it
 
@@ -116,6 +155,9 @@ this page only creates and opens links that pay your wallets.
   amount in your wallet against the order.
 - Contracts, network and amounts: always checked, with or without a wallet list - the contracts against
   the published P2Flux contracts compiled into the page, the amount shown against the amount signed.
+- USDT on Tron (`tron: true`, which needs a list): the same rules for Tron payments, subscriptions,
+  cancellations, refunds and links - only your listed Tron wallets; the Tron USDT and subscription
+  contracts are compiled into the page, and the buyer's TronLink must be on the matching Tron network.
 - Without a wallet list, any recipient a payment names is accepted (as on pay.p2flux.com).
 
 Not covered: the P2Flux API is still what creates payments and confirms them. A compromised API could
@@ -140,6 +182,8 @@ from a Safe (a support wallet within a daily limit set with Safe's AllowanceModu
 statement (`#/statement`) and the fee statement (`#/fees`) are in 1.4.0 or newer.
 Payments on contracts v2 (`contract_version: 2`, the lower fees; WooCommerce plugin 1.4.0 and newer ask for it)
 need 1.5.0 or newer: an older copy refuses them with "These payment details do not match this checkout".
+USDT on Tron needs 1.6.0 or newer and `tron: true` in `config.js`. Updating from 1.5.0 without adding it
+changes nothing for your buyers.
 
 ## Support
 

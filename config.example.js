@@ -18,6 +18,14 @@ window.__P2FLUX_CHECKOUT__ = {
   recipients: ['0x0000000000000000000000000000000000000000'],
 
   /*
+   * Optional: USDT on Tron as well (checkout 1.6.0 or newer). Needs your Tron wallet (T...) in `recipients`
+   * above - the page then pays only the Tron wallets listed there. Tron mainnet with 'base', Tron Nile (test)
+   * with 'base-sepolia'; the Tron API is P2Flux's own (api.p2flux.com/tron), never set here. Buyers pay with
+   * TronLink or from any wallet or exchange. See README, "USDT on Tron". Remove the line for USDC on Base only.
+   */
+  // tron: true,
+
+  /*
    * Optional: your logo (a file next to index.html) and colour. The colour must be dark enough for white
    * button text (contrast 4.5:1). See README, "Branding". Remove the line to keep the P2Flux look.
    */
