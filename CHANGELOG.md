@@ -2,7 +2,7 @@
 
 Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://github.com/P2Flux/checkout/releases).
 
-## 1.6.0 - RELEASE-DAY
+## 1.6.0 - 2026-12-18
 
 - **USDT on Tron, opt-in.** Add `tron: true` to `config.js`, with your Tron wallet (`T…`) in `recipients`, and the
   page also takes USDT on Tron: one-time payments (TronLink, or the exact amount from any wallet or exchange),
