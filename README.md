@@ -102,8 +102,11 @@ window.__P2FLUX_CHECKOUT__ = {
 - The Tron API is P2Flux's, at the same address as the Base API plus `/tron`; it cannot be set in
   `config.js`. Your `Content-Security-Policy` needs no change.
 - Which network a buyer pays on: your order or link decides (a Tron order, a Tron link, or a Base order
-  or link that also names your Tron wallet). A buyer with only TronLink pays a Base-and-Tron order in USDT
-  on Tron; everyone else stays on USDC on Base. There is no network-choice screen.
+  or link that also names your Tron wallet). The buyer's wallet decides on a Base-and-Tron order, link or
+  subscription: only an EVM wallet pays USDC on Base, only TronLink pays USDT on Tron, and with both the page
+  uses Base by default and lists TronLink among the other wallets (choosing it pays or subscribes on Tron).
+  There is no network-choice screen and no coin is named before a wallet connects. A subscription stays on
+  the network it was signed on; one setup or single-subscriber link makes one subscription only.
 - Buyers pay one-time payments with TronLink (browser extension, or the TronLink app on a phone - the page
   opens itself in the app) or by sending the exact amount from any wallet or exchange. Subscriptions need
   TronLink. The page checks TronLink is on the right Tron network (mainnet or Nile) before anything is

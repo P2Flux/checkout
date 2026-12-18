@@ -2,6 +2,19 @@
 
 Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://github.com/P2Flux/checkout/releases).
 
+## 1.7.0 - 2026-12-19
+
+- **One Subscribe button for both coins.** A subscription set up with your Base wallet and your Tron wallet
+  (`tron_recipient`), or a dual subscription link, is one checkout: the buyer's wallet decides. Only an EVM wallet
+  subscribes in USDC on Base, only TronLink in USDT on Tron, and with both the page uses Base by default and lists
+  TronLink among the other wallets. Renewals stay on that network. Needs `tron: true` and both wallets in
+  `recipients`.
+- One-time Base-and-Tron payments and links work the same way now: with both wallets, Base by default and TronLink
+  in the wallet list (1.6.0 used Base without offering TronLink).
+- No coin is named before a wallet connects; the summary shows the coin of the connected wallet.
+- One setup, one subscription: once a wallet has signed on one network, the other network is refused by P2Flux.
+- Pages and integrations that use one network change nothing.
+
 ## 1.6.0 - 2026-12-18
 
 - **USDT on Tron, opt-in.** Add `tron: true` to `config.js`, with your Tron wallet (`T…`) in `recipients`, and the
