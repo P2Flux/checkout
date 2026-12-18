@@ -2,7 +2,7 @@
 
 Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://github.com/P2Flux/checkout/releases).
 
-## Unreleased - 1.6.0 (planned, not released)
+## 1.6.0 - RELEASE-DAY
 
 - **USDT on Tron, opt-in.** Add `tron: true` to `config.js`, with your Tron wallet (`T…`) in `recipients`, and the
   page also takes USDT on Tron: one-time payments (TronLink, or the exact amount from any wallet or exchange),
@@ -33,6 +33,15 @@ Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://githu
   generic error.
 - Fees page: a fee is read as a decimal whatever its number of decimals (no live total was wrong), and the fee table
   scrolls inside its own box on a phone.
+- Paid and reopened pages: a payment already made never shows "Try again"; a reopened Base checkout whose payment
+  settled on TRON shows the Tron receipt (USDT, TRON, its Tronscan transaction, your Tron wallet) instead of waiting
+  for a Base receipt; a paid receipt says "Paid" and "Total paid". A page reloaded without a checkout link says to
+  open the original link again (a started payment continues or shows its result there; nothing is paid twice).
+- Tron receipt and resumed payment: the fee row reads "P2Flux fee + any network energy" (the two are not split there).
+- The seller sign-in line now says what it allows: it moves no funds and approves no transfer; for 30 days it lets
+  P2Flux pages act for that wallet as the seller (refunds, links and seller settings). The signed text is unchanged.
+- A Base payment link opened with TronLink: reopening it with the same TronLink wallet continues the same order (a fee
+  already paid is not asked again) until the order expires; another wallet gets a new order.
 
 **Upgrade from 1.5.0:** install as usual and keep your `config.js`. Without `tron: true` the page offers no Tron
 (USDC on Base only, as before). To take USDT on Tron, add your Tron wallet to `recipients` and `tron: true`, reload the page and
