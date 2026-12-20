@@ -2,7 +2,7 @@
 
 Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://github.com/P2Flux/checkout/releases).
 
-## 1.7.0 - 2026-12-19
+## 1.7.0 - 2026-12-20
 
 - **One Subscribe button for both coins.** A subscription set up with your Base wallet and your Tron wallet
   (`tron_recipient`), or a dual subscription link, is one checkout: the buyer's wallet decides. Only an EVM wallet
