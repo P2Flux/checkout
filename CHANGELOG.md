@@ -2,7 +2,7 @@
 
 Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://github.com/P2Flux/checkout/releases).
 
-## 1.7.1 - unreleased
+## 1.7.1 - 2026-12-21
 
 - **`#/statement` lists contracts v2 too.** One-time payments through P2FluxPaymentsV2 and subscription renewals
   on P2FluxRecurringV2 were missing from the statement; they are listed now, beside the v1 ones, each settlement once
@@ -10,6 +10,8 @@ Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://githu
   `net` is what reached your wallet. Nothing to change in `config.js`.
 - **Link manage page:** reads approval and cancel state on the subscription's own contract (v1 or v2), so a v2 link
   subscriber's cancellation and allowance show correctly.
+- Recommended before 23 December 2026, when new subscriptions move to contracts v2 by default; 1.5.0 - 1.7.0 keep
+  working, 1.4.0 and older refuse v2 subscriptions.
 
 ## 1.7.0 - 2026-12-20
 
