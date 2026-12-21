@@ -2,6 +2,15 @@
 
 Earlier versions (1.0.0 - 1.5.0): see the release notes on GitHub (https://github.com/P2Flux/checkout/releases).
 
+## 1.7.1 - unreleased
+
+- **`#/statement` lists contracts v2 too.** One-time payments through P2FluxPaymentsV2 and subscription renewals
+  on P2FluxRecurringV2 were missing from the statement; they are listed now, beside the v1 ones, each settlement once
+  (by transaction and log). V2 fees as charged: P2Flux fee in `p2flux_fee`, the fixed fee in `network_fee`, and
+  `net` is what reached your wallet. Nothing to change in `config.js`.
+- **Link manage page:** reads approval and cancel state on the subscription's own contract (v1 or v2), so a v2 link
+  subscriber's cancellation and allowance show correctly.
+
 ## 1.7.0 - 2026-12-20
 
 - **One Subscribe button for both coins.** A subscription set up with your Base wallet and your Tron wallet
